@@ -17,6 +17,39 @@ If you have ever said “yeah just do your thing” and then spent two hours unt
 
 ---
 
+## At a glance
+
+| | |
+|---|---|
+| The rail | `VIBERAIL.md`, 339 lines (`wc -l VIBERAIL.md`) |
+| Failure modes with a written counter | 12, numbered 5.1 to 5.12 (`grep -c '^### 5\.' VIBERAIL.md`) |
+| Autonomy levels | 3, set per session: confirm-first, guarded-autopilot (default), full-autopilot |
+| First public | 2025-12-11, 6:48 PM PT (`git log --reverse --format=%ad --date=iso \| head -1`) |
+
+Counts as of 2026-12-05.
+
+---
+
+## What a session looks like
+
+The agent keeps a short Session Ledger in the conversation and re-checks it whenever requirements shift:
+
+```text
+Target repo / path:
+Goal (1 sentence):
+Scope: In / Out
+Assumptions:
+Open questions:
+Decisions (with rationale):
+Changed files:
+Risk notes (data/auth/security/deploy):
+Definition of Done:
+```
+
+Each change then follows the build loop in section 4: plan in concrete steps, make the smallest viable change, verify, summarize what changed and how to roll it back. Before it calls anything done, it runs the output quality gates in section 8.
+
+---
+
 ## What you get
 
 - **A universal rail file** (`VIBERAIL.md`) that works as a session contract.
@@ -79,6 +112,8 @@ Rails do not replace taste. Rails make taste survivable at scale.
 
 It is a **constraint layer** that makes agent behavior less chaotic and more predictable.
 
+It is a contract the agent reads, not an enforcer. I have no measured rate for how often it prevents drift; the value claimed here is that every rule is written down, dated and checkable by reading the file.
+
 ---
 
 ## Recommended repo layout
@@ -97,7 +132,7 @@ Then reference it from your prompts.
 
 ## License
 
-Pick a permissive license (MIT is common) so people can drop it into any repo.
+MIT. See [LICENSE](LICENSE). Drop it into any repo.
 
 ---
 
